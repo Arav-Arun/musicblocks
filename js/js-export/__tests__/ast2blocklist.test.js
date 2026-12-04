@@ -2013,7 +2013,7 @@ describe("AST2BlockList Class", () => {
             [28, "beatvalue", 0, 0, [27]],
             [29, ["text", { value: "action" }], 0, 0, [27]],
             [30, "onbeatdo", 0, 0, [27, 31, 32, 33]],
-            [31, "nopValueBlock", 0, 0, [30]],
+            [31, "measurevalue", 0, 0, [30]],
             [32, ["text", { value: "action" }], 0, 0, [30]],
             [33, "onbeatdo", 0, 0, [30, 34, 35, 36]],
             [34, "bpmfactor", 0, 0, [33]],

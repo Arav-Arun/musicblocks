@@ -52,6 +52,7 @@ const {
     meterAndTempo,
     intervalsAndTransposition,
     penAttributes,
+    getterValues,
     allCorpusCases
 } = require("./conformance-corpus");
 
@@ -373,6 +374,15 @@ MusicBlocks.run();`;
             expect(normalizedRecovered).toEqual(normalizedOriginal);
         });
     });
+    describe("Getter Values Corpus", () => {
+        test.each(getterValues)("$description ($name)", ({ blocks }) => {
+            const { recoveredBlocks } = runRoundTrip(blocks);
+            const normalizedOriginal = normalizeBlockStructure(blocks);
+            const normalizedRecovered = normalizeBlockStructure(recoveredBlocks);
+            expect(normalizedRecovered).toEqual(normalizedOriginal);
+        });
+    });
+
     describe("Second-Export Stability and Fixed-Point Invariance", () => {
         test.each(allCorpusCases)("$description ($name)", ({ blocks, name }) => {
             const result = verifySecondExportStability(blocks);

@@ -124,4 +124,19 @@ describe("ast2blocks config copies stay in sync", () => {
         walk(source, "");
         expect(bad).toEqual([]);
     });
+
+    test("every getter the JavaScript export writes converts back to its block", () => {
+        const JSInterface = require("../interface");
+        const getters = source.argument_blocks.find(
+            entry => entry.comment === "Singular argument mouse blocks"
+        );
+        expect(getters).toBeDefined();
+        const mismatched = Object.entries(JSInterface._getterNameLookup)
+            .filter(([block, getter]) => getters.name_map[getter] !== block)
+            .map(
+                ([block, getter]) =>
+                    `${block} -> mouse.${getter} -> ${getters.name_map[getter] ?? "(missing)"}`
+            );
+        expect(mismatched).toEqual([]);
+    });
 });

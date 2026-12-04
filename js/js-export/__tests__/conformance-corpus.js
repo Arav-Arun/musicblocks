@@ -995,6 +995,49 @@ const penAttributes = [
     }
 ];
 
+const getterValues = [
+    {
+        name: "getter_note_value",
+        description: "Prints the note value getter",
+        category: "getter_values",
+        blocks: [
+            [0, "start", 200, 200, [null, 1, null]],
+            [1, "print", 0, 0, [0, 2, null]],
+            [2, "mynotevalue", 0, 0, [1]]
+        ]
+    },
+    {
+        name: "getter_measure_count",
+        description: "Prints the measure count getter",
+        category: "getter_values",
+        blocks: [
+            [0, "start", 200, 200, [null, 1, null]],
+            [1, "print", 0, 0, [0, 2, null]],
+            [2, "measurevalue", 0, 0, [1]]
+        ]
+    },
+    {
+        name: "getter_scalar_step_up",
+        description: "Prints the scalar step up getter",
+        category: "getter_values",
+        blocks: [
+            [0, "start", 200, 200, [null, 1, null]],
+            [1, "print", 0, 0, [0, 2, null]],
+            [2, "consonantstepsizeup", 0, 0, [1]]
+        ]
+    },
+    {
+        name: "getter_scalar_step_down",
+        description: "Prints the scalar step down getter",
+        category: "getter_values",
+        blocks: [
+            [0, "start", 200, 200, [null, 1, null]],
+            [1, "print", 0, 0, [0, 2, null]],
+            [2, "consonantstepsizedown", 0, 0, [1]]
+        ]
+    }
+];
+
 const allCorpusCases = [
     ...basicValuesAndExpressions,
     ...variablesAndBoxes,
@@ -1006,7 +1049,8 @@ const allCorpusCases = [
     ...toneAndTimbre,
     ...meterAndTempo,
     ...intervalsAndTransposition,
-    ...penAttributes
+    ...penAttributes,
+    ...getterValues
 ];
 
 module.exports = {
@@ -1021,5 +1065,6 @@ module.exports = {
     meterAndTempo,
     intervalsAndTransposition,
     penAttributes,
+    getterValues,
     allCorpusCases
 };
